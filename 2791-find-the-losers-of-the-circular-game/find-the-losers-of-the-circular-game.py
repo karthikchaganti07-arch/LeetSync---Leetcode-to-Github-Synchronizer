@@ -1,6 +1,4 @@
 from collections import defaultdict
-from typing import List
-
 class Solution:
     def circularGameLosers(self, n: int, k: int) -> List[int]:
         second = True
