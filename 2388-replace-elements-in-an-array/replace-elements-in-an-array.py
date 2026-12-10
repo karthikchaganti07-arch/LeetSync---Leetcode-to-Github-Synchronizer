@@ -1,13 +1,12 @@
 class Solution:
     def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
-        pos = {}
+        pos={}
         for i in range(len(nums)):
-            pos[nums[i]] = i
-        m = len(operations)
-        for i in range(m):
-            if operations[i][0] in pos:
-                idx = pos[operations[i][0]]
-                nums[idx] = operations[i][1]
-                pos[operations[i][1]] = idx
-                del pos[operations[i][0]]
+            pos[nums[i]]=i
+        for i in range(len(operations)):
+            a,b=operations[i]
+            idx=pos[a]
+            nums[idx]=b
+            pos[b]=idx
+            del pos[a]
         return nums
